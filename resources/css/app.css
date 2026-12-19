@@ -1,0 +1,253 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    --font-inter: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-calibri: 'Calibri', 'Segoe UI', system-ui, sans-serif;
+
+    /* SA Moderne - Palette Atelier & Mobilier sur mesure */
+    --color-sa-primary: #7C4D2B;
+    --color-sa-primary-dark: #4A2C17;
+    --color-sa-primary-light: #A46B41;
+    --color-sa-bg-main: #F7F5F2;
+    --color-sa-bg-card: #FFFFFF;
+    --color-sa-sidebar-bg: #EAE4DC;
+    --color-sa-text-primary: #1C1917;
+    --color-sa-text-secondary: #44403C;
+    --color-sa-text-muted: #78716C;
+    --color-sa-border: #E5E0D8;
+    --color-sa-danger: #B91C1C;
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-stone-200, currentColor);
+    }
+}
+
+.font-inter {
+    font-family: var(--font-inter);
+}
+
+.font-calibri {
+    font-family: var(--font-calibri);
+}
+
+/* =====================================================================
+   SA MODERNE - Responsive & Tactile (11,6" à Desktop, LTR & RTL, 100% Hors-ligne)
+   ===================================================================== */
+
+/* ---------- Sidebar : compacte, repliable et compatible LTR / RTL ---------- */
+#admin-sidebar {
+    transition: transform 0.3s ease-in-out, width 0.25s ease;
+}
+
+.admin-main-col {
+    min-width: 0;
+    transition: margin-inline-start 0.25s ease;
+}
+
+@media (max-width: 1023px) {
+    html[dir='ltr'] #admin-sidebar.sidebar-closed {
+        transform: translateX(-100%);
+    }
+
+    html[dir='rtl'] #admin-sidebar.sidebar-closed {
+        transform: translateX(100%);
+    }
+}
+
+@media (min-width: 1024px) {
+    #admin-sidebar {
+        transform: translateX(0) !important;
+        width: 16rem;
+    }
+
+    .admin-main-col.with-sidebar {
+        margin-inline-start: 16rem;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1366px) {
+    #admin-sidebar {
+        width: 14rem;
+    }
+
+    .admin-main-col.with-sidebar {
+        margin-inline-start: 14rem;
+    }
+
+    #admin-sidebar .sidebar-brand {
+        padding: 1rem 1.25rem;
+    }
+
+    #admin-sidebar .sidebar-brand h1 {
+        font-size: 1.25rem;
+    }
+
+    #admin-sidebar .sidebar-block {
+        padding: 0.75rem 1rem;
+    }
+
+    .admin-main {
+        padding: 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    html.sidebar-collapsed #admin-sidebar {
+        width: 4.75rem;
+    }
+
+    html.sidebar-collapsed .admin-main-col.with-sidebar {
+        margin-inline-start: 4.75rem;
+    }
+
+    html.sidebar-collapsed #admin-sidebar .sidebar-label,
+    html.sidebar-collapsed #admin-sidebar .sidebar-group-label,
+    html.sidebar-collapsed #admin-sidebar .sidebar-badge {
+        display: none;
+    }
+
+    html.sidebar-collapsed #admin-sidebar .sidebar-brand {
+        padding: 1rem 0.75rem;
+    }
+
+    html.sidebar-collapsed #admin-sidebar .sidebar-brand > div {
+        justify-content: center;
+    }
+
+    html.sidebar-collapsed #admin-sidebar nav {
+        padding-inline: 0.625rem;
+    }
+
+    html.sidebar-collapsed #admin-sidebar .sidebar-link {
+        justify-content: center;
+        padding-inline: 0;
+        border-radius: 0.875rem;
+    }
+
+    html.sidebar-collapsed #admin-sidebar .sidebar-block {
+        padding: 0.75rem;
+    }
+
+    html.sidebar-collapsed #admin-sidebar .sidebar-btn {
+        justify-content: center;
+        padding-inline: 0;
+    }
+}
+
+/* ---------- Petits écrans et écrans tactiles : cibles de 44px ---------- */
+@media (max-width: 1366px), (any-pointer: coarse) {
+    html {
+        -webkit-tap-highlight-color: rgba(124, 77, 43, 0.15);
+        scroll-padding-top: 5rem;
+        scroll-padding-bottom: 35vh;
+    }
+
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    label,
+    [role='button'] {
+        touch-action: manipulation;
+    }
+
+    button,
+    [type='submit'],
+    [type='button'],
+    [type='reset'],
+    a.btn-touch {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='hidden']):not([type='file']):not([type='color']),
+    select,
+    textarea {
+        min-height: 44px;
+        padding-top: 0.625rem;
+        padding-bottom: 0.625rem;
+        font-size: 15px;
+    }
+
+    textarea {
+        min-height: 88px;
+    }
+
+    input[type='checkbox'],
+    input[type='radio'] {
+        width: 1.25rem;
+        height: 1.25rem;
+        cursor: pointer;
+    }
+
+    #admin-sidebar .sidebar-link,
+    #admin-sidebar .sidebar-btn {
+        min-height: 44px;
+    }
+
+    .lang-switch a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding-inline: 0.75rem;
+        font-size: 13px;
+    }
+
+    .fixed.inset-0.justify-center {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .fixed.inset-0.justify-center > * {
+        max-height: min(90dvh, calc(100dvh - 2rem));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+}
+
+/* ---------- Tableaux et listes : défilement horizontal fluide ---------- */
+@media (max-width: 1366px) {
+    .overflow-x-auto,
+    *:has(> table) {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+    }
+
+    table thead th {
+        white-space: nowrap;
+    }
+
+    main {
+        min-width: 0;
+    }
+}
+
+/* ---------- Clavier virtuel Windows (mode tablette) ---------- */
+@media (any-pointer: coarse) {
+    body:not(:has(.fixed.inset-0.flex)):has(:is(input:not([type='checkbox']):not([type='radio']), textarea, select):focus) main {
+        padding-bottom: 45vh;
+    }
+
+    form label + input,
+    form label + select,
+    form label + textarea {
+        margin-top: 0.375rem;
+    }
+}
